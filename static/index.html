@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🎓 Student Management System</h1>
+            <p>Manage student details, search records, and track enrollments in one place.</p>
+        </header>
+
+        <!-- ================= Dashboard ================= -->
+        <section class="dashboard">
+
+            <div class="card">
+                <h2>Total Students</h2>
+                <h1 id="totalStudents">0</h1>
+            </div>
+
+            <div class="card">
+                <h2>Python</h2>
+                <h1 id="pythonCount">0</h1>
+            </div>
+
+            <div class="card">
+                <h2>Java</h2>
+                <h1 id="javaCount">0</h1>
+            </div>
+
+            <div class="card">
+                <h2>MERN</h2>
+                <h1 id="mernCount">0</h1>
+            </div>
+
+            <div class="card">
+                <h2>Other</h2>
+                <h1 id="otherCount">0</h1>
+            </div>
+
+        </section>
+
+        <!-- ================= Student Form ================= -->
+        <section class="form-section">
+            <h2 id="formTitle">Add Student</h2>
+            <form id="studentForm">
+                <input
+                    type="hidden"
+                    id="studentId"
+                >
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Full Name"
+                    required
+                >
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email"
+                    required
+                >
+                <input
+                    type="text"
+                    id="phone"
+                    placeholder="Phone Number"
+                    required
+                >
+                <select id="course" required>
+                    <option value="">Select Course</option>
+                    <option value="Python">
+                        Python
+                    </option>
+                    <option value="Java">
+                        Java
+                    </option>
+                    <option value="MERN">
+                        MERN
+                    </option>
+                    <option value="Data Science">
+                        Data Science
+                    </option>
+                    <option value="AI">
+                        AI
+                    </option>
+                </select>
+                <button type="submit" id="submitBtn">
+                    Add Student
+                </button>
+                <button
+                    type="button"
+                    id="cancelBtn"
+                    style="display:none;"
+                >
+                    Cancel
+                </button>
+            </form>
+        </section>
+        <!-- ================= Search ================= -->
+        <section class="search-section">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by Name or Course..."
+            >
+        </section>
+        <!-- ================= Student Table ================= -->
+        <section class="table-section">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Course</th>
+                        <th>Enrolled On</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTable">
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

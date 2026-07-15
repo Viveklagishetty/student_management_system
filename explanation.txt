@@ -1,0 +1,37 @@
+1. How do your three layers connect? 
+    *Frontend(HTML,CSS,JS) is the part that the user sees and interacts with. When the user adds, edits, deletes, or searches for a student, JavaScript sends a request to the backend.
+
+    *Backend (Python with Flask) receives the request from the frontend. It checks the data, performs the required operation, and communicates with the MySQL database.
+
+    *Database (MySQL) stores all the student information permanently. It saves the records and returns the requested data to the backend whenever needed.
+
+Flow : 
+i. Frontend sends request 
+    The browser sends data using js 
+    ** fetch(`$API_URl/students`) **
+    The front end is asking the backend for student data
+ii. Backend receives the request
+    Flast receives it in Python
+    ** @app.route("/api/students",method["GET"]) **
+iii. Backend talks to SQL 
+    Python runs a SQL query
+    ** STUDENTS * FROM students **
+iv. Database sends back the result 
+    MySQL returns the students rows to python 
+v. Backend sends response to frontend 
+    Python packages the data as JSON and sends it back to the browser 
+vi. Frontend displays the result 
+    JavaScript receives the JSON(java script object notation) and shows it in the table
+
+2. What was the hardest part and how did you solve it?
+Difficulty 1: MySQL Database Connection
+    Initially, I faced issues connecting Flask with the MySQL database because of incorrect connection details. I solved it by verifying the database name, username, password, and ensuring that the MySQL server was running properly.
+
+Difficulty 2: Handling Duplicate Emails
+    I faced an issue when adding a student with an email that was already present in the database. The record was not getting added because the email must be unique. I solved this by handling the error in the Flask backend and displaying a clear message to the user that the email already exists.
+
+Difficulty 3: Understanding Full-Stack Flow
+    The hardest part was connecting the frontend, backend, and MySQL database together. At first, I found it difficult to send data from the frontend to the Flask backend and store it in the database. I solved this by creating REST API endpoints in Flask, using fetch() in JavaScript to send requests, and testing each feature one by one until everything worked correctly.
+
+3. What would you do differently if you had more time?
+    If I had more time, I would improve the user interface to make it more attractive and user-friendly. I would also add more features like pagination, exporting student records to a CSV file, and course-wise charts to make the application more useful.

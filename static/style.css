@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#eef4ff,#f8fbff);
+    color:#23374d;
+    line-height:1.5;
+}
+
+.container{
+    width:min(92%,1200px);
+    margin:30px auto;
+}
+
+header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+header h1{
+    color:#0d6efd;
+    font-size:clamp(28px,4vw,40px);
+    margin-bottom:8px;
+}
+
+header p{
+    color:#64748b;
+    font-size:16px;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:18px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#fff;
+    padding:22px;
+    border-radius:15px;
+    text-align:center;
+    border:1px solid #e7efff;
+    box-shadow:0 8px 20px rgba(13,110,253,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 25px rgba(13,110,253,.15);
+}
+
+.card h2{
+    font-size:16px;
+    color:#64748b;
+    margin-bottom:10px;
+}
+
+.card h1{
+    color:#0d6efd;
+    font-size:36px;
+}
+
+.form-section,
+.table-section{
+    background:#fff;
+    border-radius:15px;
+    padding:24px;
+    margin-bottom:25px;
+    border:1px solid #e7efff;
+    box-shadow:0 8px 20px rgba(13,110,253,.08);
+}
+
+.form-section h2{
+    margin-bottom:20px;
+    color:#0d6efd;
+}
+
+form{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:16px;
+}
+
+input,
+select{
+    width:100%;
+    padding:13px;
+    border:1px solid #cbd7ee;
+    border-radius:8px;
+    font-size:15px;
+    transition:.3s;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#0d6efd;
+    box-shadow:0 0 0 3px rgba(13,110,253,.15);
+}
+
+button{
+    padding:13px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    color:#fff;
+    transition:.3s;
+}
+
+#submitBtn{
+    background:#0d6efd;
+}
+
+#submitBtn:hover{
+    background:#0b5ed7;
+}
+
+#cancelBtn{
+    background:#6c757d;
+}
+
+#cancelBtn:hover{
+    background:#545b62;
+}
+
+.search-section{
+    margin-bottom:20px;
+}
+
+#searchInput{
+    width:100%;
+    padding:13px;
+    border:1px solid #cbd7ee;
+    border-radius:8px;
+    font-size:15px;
+}
+
+#searchInput:focus{
+    outline:none;
+    border-color:#0d6efd;
+    box-shadow:0 0 0 3px rgba(13,110,253,.15);
+}
+
+.table-section{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:850px;
+}
+
+thead{
+    background:#0d6efd;
+    color:#fff;
+}
+
+th,
+td{
+    padding:14px 12px;
+    text-align:center;
+    border-bottom:1px solid #e7ebf1;
+}
+
+tbody tr{
+    transition:.2s;
+}
+
+tbody tr:hover{
+    background:#f5f9ff;
+}
+
+.edit-btn,
+.delete-btn{
+    padding:8px 14px;
+    border:none;
+    border-radius:6px;
+    color:#fff;
+    cursor:pointer;
+    margin:3px;
+}
+
+.edit-btn{
+    background:#f0ad00;
+    color:#222;
+}
+
+.edit-btn:hover{
+    background:#d99800;
+}
+
+.delete-btn{
+    background:#dc3545;
+}
+
+.delete-btn:hover{
+    background:#bb2d3b;
+}
+
+@media(max-width:992px){
+
+    .dashboard{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    form{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:768px){
+
+    .container{
+        width:95%;
+    }
+
+    .dashboard{
+        grid-template-columns:1fr;
+    }
+
+    form{
+        grid-template-columns:1fr;
+    }
+
+    .form-section,
+    .table-section{
+        padding:18px;
+    }
+
+    table{
+        min-width:750px;
+    }
+
+}
+
+@media(max-width:480px){
+
+    header{
+        margin-bottom:20px;
+    }
+
+    header p{
+        font-size:14px;
+    }
+
+    .card{
+        padding:18px;
+    }
+
+    .card h1{
+        font-size:30px;
+    }
+
+    .card h2{
+        font-size:15px;
+    }
+
+    .form-section,
+    .table-section{
+        padding:15px;
+    }
+
+    button{
+        width:100%;
+    }
+
+    .edit-btn,
+    .delete-btn{
+        width:100%;
+        margin:4px 0;
+    }
+
+    th,
+    td{
+        padding:12px 8px;
+        font-size:14px;
+    }
+
+}
