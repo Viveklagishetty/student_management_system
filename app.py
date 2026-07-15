@@ -9,9 +9,8 @@ import mysql.connector
 app = Flask(__name__, static_folder="static")
 CORS(app)
 
-
+# Connect to the MySQL database using environment settings
 def get_db_connection(database_name=None):
-    # Connect to the MySQL database using environment settings
     return mysql.connector.connect(
         host=os.getenv("DB_HOST", "localhost"),
         user=os.getenv("DB_USER", "root"),
@@ -20,9 +19,8 @@ def get_db_connection(database_name=None):
         autocommit=False,
     )
 
-
+# Reuse the database connection if it is still active
 def get_active_connection():
-    # Reuse the database connection if it is still active
     global db
     if db is None or not db.is_connected():
         try:
